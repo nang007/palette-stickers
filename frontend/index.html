@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Dominant Colors (5) + Polaroid Stickers</title>
+    <meta name="description" content="Upload an image, extract 5 dominant colors, then apply a polaroid frame color and sticker overlays." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bungee&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#results">Skip to results</a>
+
+    <div class="bgKitsch" aria-hidden="true">
+      <div class="sticker star s1"></div>
+      <div class="sticker star s2"></div>
+      <div class="sticker burst b1"></div>
+      <div class="sticker ring r1"></div>
+      <div class="grid"></div>
+    </div>
+
+    <header class="top">
+      <div class="container topRow">
+        <div class="brand" aria-label="Dominant colors + polaroid stickers">
+          <div class="mark" aria-hidden="true"></div>
+          <div class="brandText">
+            <div class="brandName">Palette · 5</div>
+            <div class="brandSub">Upload → pick a frame color → stickers appear</div>
+          </div>
+        </div>
+
+        <div class="topActions">
+          <button class="btn ghost" id="btnReset" type="button">Reset</button>
+          <button class="btn" id="btnDemo" type="button">Demo</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-label="Upload">
+        <div class="heroGrid">
+          <div class="panel">
+            <div class="kicker">LOCAL · PRIVATE</div>
+            <h1 class="title">
+              Upload an image<br />
+              <span class="accent">Pick a frame color</span>
+            </h1>
+            <p class="desc">
+              Everything runs <strong>in your browser</strong>. Nothing is uploaded to a server.
+            </p>
+
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Image upload dropzone">
+              <input id="file" class="file" type="file" accept="image/*" aria-label="Choose an image file" />
+              <div class="dzInner">
+                <div class="dzIcon" aria-hidden="true"></div>
+                <div class="dzText">
+                  <div class="dzTitle">Drag & drop or click to upload</div>
+                  <div class="dzSub">JPG, PNG, WEBP, GIF, and more</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="note" id="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden" aria-label="Results">
+        <div class="resultsHeader">
+          <div class="resultsActions" aria-label="Actions">
+            <div class="segmented" role="group" aria-label="Actions">
+              <button class="btn seg" id="btnSave" type="button" disabled>Save</button>
+              <button class="btn seg" id="btnShare" type="button" disabled>Share</button>
+              <button class="btn seg" id="btnLike" type="button" aria-pressed="false" disabled>
+                Like
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroidArea" aria-label="Polaroid preview">
+          <canvas id="polaroid" class="polaroidCanvas" aria-label="Image with polaroid frame and stickers"></canvas>
+        </div>
+
+        <div class="styleBetween" aria-labelledby="styleBetweenLabel">
+          <div class="styleDouble" role="group" aria-label="Sticker style">
+            <span class="styleBetweenLabel" id="styleBetweenLabel">Sticker style</span>
+            <div class="styleBtnsPair" role="tablist" aria-label="Sticker style options">
+              <button class="btn stylePill isActive" id="styleCute" type="button" role="tab" aria-selected="true">
+                Cute
+              </button>
+              <button class="btn stylePill" id="stylePixel" type="button" role="tab" aria-selected="false">
+                Pixel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subHeader" aria-label="Dominant colors">
+          <div class="subTitle">Dominant colors (click to apply)</div>
+        </div>
+        <div class="palette" id="palette" aria-label="Color palette"></div>
+      </section>
+    </main>
+
+    <canvas id="work" class="hidden" aria-hidden="true"></canvas>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
