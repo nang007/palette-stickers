@@ -1706,7 +1706,6 @@ function attachEvents() {
     saveLikeState(next);
     syncLikeUI();
     burstLikeParticles($("#btnLike"), next.liked ? 14 : 10);
-    setStatus(next.liked ? "Liked." : "Unliked.");
   });
 
   const setStyle = (style) => {
